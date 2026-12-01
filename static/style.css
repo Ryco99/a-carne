@@ -1,0 +1,45 @@
+:root { --fundo: #1a1c2c; --painel: #262b44; --borda: #f4f4f4; --ouro: #ffcd75; --verde: #38b764; --vermelho: #b13e53; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fundo); color: #f4f4f4; font-family: "Courier New", monospace; line-height: 1.4; }
+main { max-width: 760px; margin: 0 auto; padding: 20px 14px; }
+h1 { color: var(--ouro); letter-spacing: 6px; font-size: 2.4rem; margin: 10px 0 0; }
+.sub { color: #94b0c2; margin-top: 0; }
+.tela { text-align: center; }
+button { font: inherit; color: #f4f4f4; background: var(--painel); border: 3px solid var(--borda); padding: 10px 14px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--ouro); color: #1a1c2c; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+.lutadores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.caixa { background: var(--painel); border: 3px solid var(--borda); padding: 12px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.sprite { width: 80px; height: 80px; display: grid; place-items: center; background: #394a50; border: 3px solid var(--borda); }
+.sprite.grupo { width: 168px; height: 80px; }
+.sprite img { width: 64px; height: 64px; image-rendering: pixelated; }
+.sprite.grupo img { width: 144px; height: 48px; }
+.ico { width: 24px; height: 24px; image-rendering: pixelated; vertical-align: middle; }
+.ico-fb { width: 20px; height: 20px; vertical-align: middle; }
+.hp { display: inline-flex; align-items: center; gap: 4px; }
+button.acao { display: flex; align-items: center; justify-content: center; gap: 8px; }
+button.acao small { color: var(--ouro); }
+button.acao:hover:not(:disabled) small { color: #1a1c2c; }
+.barra { width: 100%; height: 16px; border: 3px solid var(--borda); background: #1a1c2c; }
+.barra div { height: 100%; background: var(--verde); width: 100%; transition: width .3s steps(6); }
+#inimigo-barra { background: var(--vermelho); }
+
+#menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#form-pergunta { background: var(--painel); border: 3px solid var(--ouro); padding: 14px; text-align: left; }
+#form-pergunta h3 { margin: 6px 0 12px; }
+#alternativas { display: grid; gap: 8px; }
+#alternativas button { text-align: left; }
+#feedback { margin-top: 12px; padding: 10px; border-left: 6px solid; text-align: left; background: var(--painel); }
+#feedback.certo { border-color: var(--verde); }
+#feedback.errado { border-color: var(--vermelho); }
+#feedback:empty { display: none; }
+#log { margin-top: 12px; font-size: .85rem; color: #94b0c2; text-align: left; }
+#aviso { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--vermelho); padding: 8px 14px; border: 3px solid var(--borda); }
+.tremer { animation: tremer .25s steps(4); }
+@keyframes tremer { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+@media (max-width: 520px) { .lutadores, #menu { grid-template-columns: 1fr; } }
+
+#btn-som { position: fixed; top: 8px; right: 8px; padding: 4px 8px; font-size: .75rem; z-index: 5; }

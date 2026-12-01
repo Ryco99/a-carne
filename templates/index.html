@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Carne - O Jogo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <button id="btn-som" type="button">SOM: ON</button>
+  <main>
+    <section id="inicio" class="tela">
+      <h1>A CARNE</h1>
+      <p class="sub">Júlio Ribeiro, 1888</p>
+      <p>Você é Lenita. Enfrente 3 desafios da fazenda e da sociedade.</p>
+      <p>Cada ação só funciona se você acertar uma pergunta sobre o livro. Errou? Perde o turno e apanha.</p>
+      <button id="btn-jogar">JOGAR</button>
+    </section>
+
+    <section id="batalha" class="tela" hidden>
+      <p id="fase"></p>
+      <div class="lutadores">
+        <div class="caixa">
+          <div class="sprite inimigo" id="sprite-inimigo"><img id="img-inimigo" alt=""></div>
+          <strong id="inimigo-nome"></strong>
+          <small id="inimigo-desc"></small>
+          <div class="barra"><div id="inimigo-barra"></div></div>
+          <span class="hp"><img class="ico" src="{{ url_for('static', filename='sprites/vida.png') }}" alt="Vida"> <span id="inimigo-hp"></span></span>
+        </div>
+        <div class="caixa">
+          <div class="sprite lenita"><img src="{{ url_for('static', filename='sprites/lenita.png') }}" alt="Lenita"></div>
+          <strong>Lenita</strong>
+          <div class="barra"><div id="jogador-barra"></div></div>
+          <span class="hp"><img class="ico" src="{{ url_for('static', filename='sprites/vida.png') }}" alt="Vida"> <span id="jogador-hp"></span></span>
+        </div>
+      </div>
+
+      <div id="menu"></div>
+
+      <form id="form-pergunta" hidden>
+        <small id="categoria"></small>
+        <h3 id="pergunta"></h3>
+        <div id="alternativas"></div>
+      </form>
+
+      <div id="feedback"></div>
+      <div id="log"></div>
+    </section>
+
+    <section id="fim" class="tela" hidden>
+      <h1 id="fim-titulo"></h1>
+      <p id="fim-texto"></p>
+      <button id="btn-de-novo">JOGAR DE NOVO</button>
+    </section>
+
+    <p id="aviso" hidden></p>
+  </main>
+  <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
